@@ -17,7 +17,9 @@ jobs:
 
       - name: Unzip project
         working-directory: .
-        run: unzip -q creatora-studio-android.zip
+        run: |
+          ls -la
+          unzip -q "$(ls *.zip | head -1)"
 
       - uses: actions/setup-node@v4
         with:
