@@ -36,7 +36,7 @@ jobs:
       - name: Install Capacitor (core only)
         run: |
           npm install --no-audit --no-fund @capacitor/core @capacitor/android
-          npm install --no-audit --no-fund -D @capacitor/cli @capacitor/assets
+          npm install --no-audit --no-fund -D @capacitor/cli
 
       - name: Lint, test, build web app
         run: |
@@ -47,14 +47,6 @@ jobs:
       - name: Create Android project (first run only)
         run: |
           if [ ! -d android ]; then npx cap add android; fi
-
-      - name: Icons and splash from logo
-        run: |
-          mkdir -p assets
-          cp src/assets/logo/creatora-mark.png assets/icon-only.png
-          cp src/assets/logo/creatora-mark.png assets/icon-foreground.png
-          cp src/assets/logo/creatora-mark.png assets/splash.png
-          npx capacitor-assets generate --android --iconBackgroundColor '#09090b' --splashBackgroundColor '#09090b' || echo "asset generation skipped"
 
       - name: Add Android permissions
         run: |
